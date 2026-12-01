@@ -26,6 +26,13 @@ let searchtitle = document.getElementById("searchtitle");
 let searchgenere = document.getElementById("searchgenres");
 let searchrating = document.getElementById("searchrating");
 
+function posterUrl(posterPath, size = "_m") {
+    if (!posterPath) {
+        return "https://wsrv.nl/?url=https://simkl.in/poster_no_pic_c.png";
+    }
+    return `https://wsrv.nl/?url=https://simkl.in/posters/${posterPath}${size}.webp&q=90`;
+}
+
 function updates() {
     cardone.innerHTML= movies.length;
 
@@ -53,6 +60,16 @@ function displaymovies(arr) {
     arr.forEach(function(Movie) {
     let card = document.createElement("div")
     card.classList.add("film1");
+    // ---- poster ----
+    let poster = document.createElement("img");
+    poster.classList.add("poster");
+    poster.src = posterUrl(Movie.Poster);
+    poster.alt = Movie.Title;
+    poster.loading = "lazy";
+    poster.addEventListener("error", function () {
+        poster.src = "https://wsrv.nl/?url=https://simkl.in/poster_no_pic_c.png";
+    });
+    card.appendChild(poster);
 
     let title1 = document.createElement("p");
     title1.textContent = "Title:" + " " + Movie.Title;
@@ -141,6 +158,7 @@ form.addEventListener("submit" , (event) => {
         Genre : moviegenre,
         Year : movieyear,
         Rate : movierate,
+        Poster : null,
         watched : false,
     };
     movies.push(newmovie);

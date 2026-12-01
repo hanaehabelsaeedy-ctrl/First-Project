@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Should I Watch Tonight?</title>
+    <link rel="stylesheet" href="./first_project.css">
+    <link rel="stylesheet" href="./recommend.css">
+</head>
+<body>
+    <div class="container">
+        <div class="container1">
+            <img class="img1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflEfdsxJno7w4D02GqZTiLBrJUWPbi1agfjvhU1A5pw&s=10">
+            <h3>Movie Watchlist</h3>
+        </div>
+        <a class="plain" href="first_project.html">
+            <div class="container2">
+                <img class="img2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf-Oqd0c3B8N-nTysaOGtP5nHXKteuopJM6UK1Q1H1Yw&s=10">
+                <p>Back to my watchlist</p>
+            </div>
+        </a>
+    </div>
+
+    <hr>
+
+    <!--///////////////////////////////////////////////////////////////-->
+    <div class="Cards">
+        <div class="card">
+            <img class="img3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQflEfdsxJno7w4D02GqZTiLBrJUWPbi1agfjvhU1A5pw&s=10">
+            <div id="card1">
+                <h3 id="recCount">0</h3>
+            </div>
+            <p>Recommendations</p>
+        </div>
+
+        <div class="card">
+            <img class="img3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8yD9N-STtuDw01OU36IDmn2JIJ2V6IvZTM-eF1KMBkw&s=10">
+            <div id="card2">
+                <h3 id="listCount">0</h3>
+            </div>
+            <p>In My Watchlist</p>
+        </div>
+
+        <div class="card">
+            <img class="img3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO70Uec-prM5-B02JE46QayQ8K4Sx6CdOoSDkK_bP74g&s=10">
+            <div id="card3">
+                <h3 id="topGenre">—</h3>
+            </div>
+            <p>Your Top Genre</p>
+        </div>
+    </div>
+
+    <!--///////////////////////////////////////////////////////////////-->
+    <div class="Form auto">
+        <form id="recform">
+
+            <h3>What should I watch tonight?</h3>
+
+            <label for="recgenre">Genre</label>
+            <select id="recgenre">
+                <option value="">Any genre</option>
+                <option value="action">Action</option>
+                <option value="comedy">Comedy</option>
+                <option value="drama">Drama</option>
+                <option value="horror">Horror</option>
+                <option value="romance">Romance</option>
+            </select>
+
+            <label for="recrating">Min rating</label>
+            <select id="recrating">
+                <option value="0">Any</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5 only</option>
+            </select>
+
+            <button id="shuffle" class="btn1" type="button">Surprise me</button>
+            <button id="unhide" class="btn1 ghost" type="button">Unhide skipped</button>
+
+        </form>
+    </div>
+
+    <!--///////////////////////////////////////////////////////////////-->
+    <div id="recommendations" class="films"></div>
+
+    <div id="toast" class="toast"></div>
+        <div id="toast" class="toast"></div>
+
+    <!-- local Simkl snapshots (created by the download script) -->
+    <script src="data/all.js"></script>
+    <script src="data/today.js"></script>
+    <script src="data/action.js"></script>
+    <script src="data/comedy.js"></script>
+    <script src="data/drama.js"></script>
+    <script src="data/horror.js"></script>
+    <script src="data/romance.js"></script>
+
+    <script src="./recommend.js"></script>
+</body>
+</html>
